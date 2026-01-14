@@ -1,0 +1,9 @@
+{
+  "query": "-- Insert photos for test users with correct column names\nINSERT INTO photos (userId, url, `order`, isVerified, createdAt) VALUES\n(1001, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/mghxVFrFiYAthOEm.png', 0, true, NOW()),\n(1002, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/xrasEZOfUkMiKgug.png', 0, true, NOW()),\n(1003, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/NKaIMdKMNcotpfjb.png', 0, true, NOW()),\n(1004, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/FKEBuTcilFNmSCiX.png', 0, true, NOW()),\n(1005, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/chezbObeqpQEQNlj.png', 0, true, NOW())\nON DUPLICATE KEY UPDATE url=VALUES(url);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3o4VvzQZtxwQ5or.root --database 6xY78gJsuLna2rweZrbFnm --execute -- Insert photos for test users with correct column names\nINSERT INTO photos (userId, url, `order`, isVerified, createdAt) VALUES\n(1001, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/mghxVFrFiYAthOEm.png', 0, true, NOW()),\n(1002, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/xrasEZOfUkMiKgug.png', 0, true, NOW()),\n(1003, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/NKaIMdKMNcotpfjb.png', 0, true, NOW()),\n(1004, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/FKEBuTcilFNmSCiX.png', 0, true, NOW()),\n(1005, 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663295625312/chezbObeqpQEQNlj.png', 0, true, NOW())\nON DUPLICATE KEY UPDATE url=VALUES(url);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 129
+}

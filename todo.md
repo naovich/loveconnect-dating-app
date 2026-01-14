@@ -124,3 +124,10 @@
 - [x] Créer un middleware qui injecte un utilisateur démo pour toutes les requêtes
 - [x] Modifier le contexte tRPC pour accepter l'utilisateur démo
 - [x] Tester l'application avec l'utilisateur démo
+
+## Génération des photos de profil
+
+- [x] Générer des photos réalistes pour les 5 profils de test
+- [x] Uploader les photos vers S3 et obtenir les URLs
+- [x] Ajouter les URLs des photos dans la table photos de la base de données
+- [x] Vérifier que les photos s'affichent correctement dans l'application
