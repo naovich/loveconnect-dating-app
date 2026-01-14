@@ -131,3 +131,11 @@
 - [x] Uploader les photos vers S3 et obtenir les URLs
 - [x] Ajouter les URLs des photos dans la table photos de la base de données
 - [x] Vérifier que les photos s'affichent correctement dans l'application
+
+## Ajout de profils supplémentaires
+
+- [x] Générer 15 photos de profil supplémentaires (variété d'âges, styles, professions)
+- [x] Créer les utilisateurs et profils dans la base de données
+- [x] Uploader les photos vers S3
+- [x] Ajouter les photos dans la table photos
+- [ ] Tester que tous les profils s'affichent correctement
