@@ -1,0 +1,81 @@
+# TODO - Application de Rencontres
+
+## Phase 1: Architecture et Configuration
+
+- [x] Ticket 1: Configuration Docker (PostgreSQL + MinIO S3) et docker-compose
+- [x] Ticket 2: Configuration Prisma et modèles de base de données
+- [x] Ticket 3: Configuration Turbo Repo et structure monorepo
+- [x] Ticket 4: Mise à jour du thème (couleurs rouge-rose et blanc)
+- [x] Ticket 5: Création du système de design et composants de base
+
+## Phase 2: Backend et API
+
+- [x] Ticket 6: API d'authentification (inscription, connexion, JWT)
+- [x] Ticket 7: API de gestion des profils utilisateurs
+- [x] Ticket 8: API de gestion des photos (upload vers MinIO S3)
+- [x] Ticket 9: API de découverte et recommandations
+- [x] Ticket 10: API de matching (likes, super likes, matches)
+- [x] Ticket 11: API de chat et messages en temps réel
+
+## Phase 3: Composants UI Réutilisables
+
+- [x] Ticket 12: Composant Button (primaire, secondaire, outline, icon-only)
+- [x] Ticket 13: Composant Input (text, email, password, textarea)
+- [x] Ticket 14: Composant Avatar et Badge
+- [x] Ticket 15: Composant Tag et InterestSelector
+- [x] Ticket 16: Composant Card et SwipeCard
+- [ ] Ticket 17: Composant Modal et BottomSheet
+
+## Phase 4: Authentification et Onboarding
+
+- [ ] Ticket 18: Écran d'onboarding (slides de présentation)
+- [ ] Ticket 19: Écran de connexion
+- [ ] Ticket 20: Écran d'inscription
+- [ ] Ticket 21: Écran de création de profil (étape 1: photos)
+- [ ] Ticket 22: Écran de création de profil (étape 2: informations de base)
+- [ ] Ticket 23: Écran de création de profil (étape 3: bio)
+- [ ] Ticket 24: Écran de création de profil (étape 4: intérêts)
+- [ ] Ticket 25: Écran de création de profil (étape 5: préférences)
+
+## Phase 5: Découverte et Matching
+
+- [x] Ticket 26: Écran principal de découverte avec SwipeCard
+- [x] Ticket 27: Gestures de swipe (gauche, droite, haut)
+- [x] Ticket 28: Animations et feedback pour les swipes
+- [ ] Ticket 29: Écran de profil détaillé (modal)
+- [ ] Ticket 30: Modal de célébration de match
+- [ ] Ticket 31: Logique de matching et notifications
+
+## Phase 6: Matches et Chat
+
+- [x] Ticket 32: Écran des matches (liste et nouveaux matches)
+- [ ] Ticket 33: Écran de chat (interface)
+- [ ] Ticket 34: Fonctionnalité d'envoi de messages
+- [ ] Ticket 35: Affichage en temps réel des messages
+- [ ] Ticket 36: Indicateurs de lecture et "en train d'écrire"
+- [ ] Ticket 37: Menu de chat (voir profil, unmatch, signaler)
+
+## Phase 7: Profil Utilisateur
+
+- [x] Ticket 38: Écran de profil utilisateur (vue)
+- [ ] Ticket 39: Écran d'édition de profil
+- [ ] Ticket 40: Gestion des photos de profil
+- [ ] Ticket 41: Écran des paramètres de découverte
+- [ ] Ticket 42: Écran des paramètres de notifications
+- [ ] Ticket 43: Écran des paramètres de confidentialité
+
+## Phase 8: Navigation et Finalisation
+
+- [x] Ticket 44: Configuration de la navigation par tabs
+- [ ] Ticket 45: Gestion des notifications push
+- [ ] Ticket 46: Écran des notifications
+- [ ] Ticket 47: Gestion du dark mode
+- [ ] Ticket 48: Optimisations de performance
+
+## Phase 9: Données de Test et Documentation
+
+- [x] Ticket 49: Création du fichier de seed avec données de test
+- [x] Ticket 50: Documentation complète du projet
+- [x] Ticket 51: Script de démarrage en une commande
+- [x] Ticket 52: Tests et validation finale
+- [x] Ticket 53: Génération du logo de l'application
