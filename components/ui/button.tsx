@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { Text, Pressable, type PressableProps, ActivityIndicator, StyleSheet } from "react-native";
+import { Text, View, Pressable, type PressableProps, ActivityIndicator, StyleSheet } from "react-native";
 import * as Haptics from "expo-haptics";
 import { cn } from "@/lib/utils";
 
@@ -76,7 +76,7 @@ export const Button = forwardRef<any, ButtonProps>(
         {...props}
       >
         {({ pressed }) => (
-          <div
+          <View
             className={cn(
               "flex-row items-center justify-center rounded-full",
               variant !== "icon" && sizeClasses[size],
@@ -115,7 +115,7 @@ export const Button = forwardRef<any, ButtonProps>(
                 )}
               </>
             )}
-          </div>
+          </View>
         )}
       </Pressable>
     );

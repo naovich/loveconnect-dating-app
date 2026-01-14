@@ -1,4 +1,4 @@
-import { Pressable, Text, type PressableProps } from "react-native";
+import { Pressable, Text, View, type PressableProps } from "react-native";
 import * as Haptics from "expo-haptics";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +43,7 @@ export function Tag({
       ]}
       {...props}
     >
-      <div
+      <View
         className={cn(
           "rounded-full items-center justify-center border-2",
           selected
@@ -66,7 +66,7 @@ export function Tag({
         ) : (
           children
         )}
-      </div>
+      </View>
     </Pressable>
   );
 }

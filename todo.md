@@ -79,3 +79,7 @@
 - [x] Ticket 51: Script de démarrage en une commande
 - [x] Ticket 52: Tests et validation finale
 - [x] Ticket 53: Génération du logo de l'application
+
+## Bugs à corriger
+
+- [x] Bug: Erreur "Unmatched Route" - Corriger la configuration de navigation
