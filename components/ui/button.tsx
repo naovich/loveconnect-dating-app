@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { Text, View, Pressable, type PressableProps, ActivityIndicator, StyleSheet } from "react-native";
+import { Text, View, Pressable, type PressableProps, ActivityIndicator, StyleSheet, Platform } from "react-native";
 import * as Haptics from "expo-haptics";
 import { cn } from "@/lib/utils";
 
@@ -26,11 +26,13 @@ export const Button = forwardRef<any, ButtonProps>(
     },
     ref
   ) => {
-    const handlePress = (event: any) => {
+    const handlePress = async (event: any) => {
       if (loading || disabled) return;
       
-      // Haptic feedback on press
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      // Haptic feedback on press (only on native)
+      if (Platform.OS !== "web") {
+        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      }
       
       onPress?.(event);
     };

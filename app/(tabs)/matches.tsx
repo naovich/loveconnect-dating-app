@@ -14,26 +14,15 @@ export default function MatchesScreen() {
 
   const { data: matches, isLoading } = trpc.matches.list.useQuery(
     undefined,
-    { enabled: isAuthenticated }
+    { enabled: true } // Demo mode: always enabled
   );
 
   const { data: unreadCount } = trpc.messages.unreadCount.useQuery(
     undefined,
-    { enabled: isAuthenticated }
+    { enabled: true } // Demo mode: always enabled
   );
 
-  if (!isAuthenticated) {
-    return (
-      <ScreenContainer className="items-center justify-center p-6">
-        <Text className="text-2xl font-bold text-foreground mb-4">
-          Connectez-vous
-        </Text>
-        <Text className="text-base text-muted text-center">
-          Connectez-vous pour voir vos matches
-        </Text>
-      </ScreenContainer>
-    );
-  }
+  // Demo mode: skip authentication check
 
   if (isLoading) {
     return (

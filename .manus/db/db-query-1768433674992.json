@@ -1,0 +1,9 @@
+{
+  "query": "-- Insert demo user\nINSERT INTO users (id, openId, name, email, loginMethod, role, lastSignedIn, createdAt, updatedAt)\nVALUES (999, 'demo-user', 'Utilisateur Démo', 'demo@loveconnect.app', 'demo', 'user', NOW(), NOW(), NOW())\nON DUPLICATE KEY UPDATE name='Utilisateur Démo';\n\n-- Insert demo profile\nINSERT INTO profiles (userId, displayName, birthDate, gender, bio, city, lookingFor, minAge, maxAge, maxDistance, showMe, isProfileComplete, createdAt, updatedAt)\nVALUES (999, 'Alex', '1995-06-15', 'other', 'Utilisateur de démonstration pour tester l''application', 'Paris', 'everyone', 18, 45, 50, true, true, NOW(), NOW())\nON DUPLICATE KEY UPDATE displayName='Alex';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3o4VvzQZtxwQ5or.root --database 6xY78gJsuLna2rweZrbFnm --execute -- Insert demo user\nINSERT INTO users (id, openId, name, email, loginMethod, role, lastSignedIn, createdAt, updatedAt)\nVALUES (999, 'demo-user', 'Utilisateur Démo', 'demo@loveconnect.app', 'demo', 'user', NOW(), NOW(), NOW())\nON DUPLICATE KEY UPDATE name='Utilisateur Démo';\n\n-- Insert demo profile\nINSERT INTO profiles (userId, displayName, birthDate, gender, bio, city, lookingFor, minAge, maxAge, maxDistance, showMe, isProfileComplete, createdAt, updatedAt)\nVALUES (999, 'Alex', '1995-06-15', 'other', 'Utilisateur de démonstration pour tester l''application', 'Paris', 'everyone', 18, 45, 50, true, true, NOW(), NOW())\nON DUPLICATE KEY UPDATE displayName='Alex';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 118
+}

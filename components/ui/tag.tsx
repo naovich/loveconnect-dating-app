@@ -1,4 +1,4 @@
-import { Pressable, Text, View, type PressableProps } from "react-native";
+import { Pressable, Text, View, type PressableProps, Platform } from "react-native";
 import * as Haptics from "expo-haptics";
 import { cn } from "@/lib/utils";
 
@@ -18,8 +18,10 @@ export function Tag({
   onPress,
   ...props
 }: TagProps) {
-  const handlePress = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  const handlePress = async () => {
+    if (Platform.OS !== "web") {
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    }
     onPress?.();
   };
 

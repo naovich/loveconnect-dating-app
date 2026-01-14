@@ -100,3 +100,27 @@
 - [x] Gérer l'authentification avec Drizzle et la base de données
 - [x] Stocker les mots de passe de manière sécurisée (hashage bcrypt)
 - [x] Créer les routes API pour inscription et connexion
+
+## Bugs à corriger
+
+- [ ] Bug: Le bouton "Terminer" dans l'onboarding ne fonctionne pas - Corriger la création de profil
+
+## Restauration OAuth
+
+- [x] Supprimer les écrans login et register personnalisés
+- [x] Restaurer le système OAuth de Manus
+- [x] Simplifier le flow d'authentification
+- [ ] Tester la connexion OAuth et l'onboarding
+
+## Version démonstration sans authentification
+
+- [x] Supprimer les écrans de login et onboarding
+- [x] Permettre l'accès direct aux écrans principaux
+- [x] Créer des données de démonstration (profils fictifs)
+- [x] Tester toutes les fonctionnalités sans authentification
+
+## Authentification mock pour test
+
+- [x] Créer un middleware qui injecte un utilisateur démo pour toutes les requêtes
+- [x] Modifier le contexte tRPC pour accepter l'utilisateur démo
+- [x] Tester l'application avec l'utilisateur démo

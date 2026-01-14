@@ -15,7 +15,18 @@ export async function createContext(opts: CreateExpressContextOptions): Promise<
     user = await sdk.authenticateRequest(opts.req);
   } catch (error) {
     // Authentication is optional for public procedures.
-    user = null;
+    // For demo purposes, inject a mock demo user
+    user = {
+      id: 999,
+      openId: "demo-user",
+      name: "Utilisateur Démo",
+      email: "demo@loveconnect.app",
+      loginMethod: "demo",
+      lastSignedIn: new Date(),
+      role: "user",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    } as User;
   }
 
   return {

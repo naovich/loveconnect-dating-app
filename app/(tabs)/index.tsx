@@ -19,7 +19,7 @@ export default function DiscoveryScreen() {
 
   const { data: profiles, isLoading, refetch } = trpc.discovery.getProfiles.useQuery(
     { limit: 10 },
-    { enabled: isAuthenticated }
+    { enabled: true } // Demo mode: always enabled
   );
 
   const swipeMutation = trpc.swipes.create.useMutation({
@@ -39,21 +39,7 @@ export default function DiscoveryScreen() {
     }
   }, [currentIndex, profiles?.length, refetch]);
 
-  if (!isAuthenticated) {
-    return (
-      <ScreenContainer className="items-center justify-center p-6">
-        <Text className="text-2xl font-bold text-foreground mb-4">
-          Bienvenue !
-        </Text>
-        <Text className="text-base text-muted text-center mb-6">
-          Connectez-vous pour découvrir des profils
-        </Text>
-        <Button onPress={() => router.push("/login" as any)}>
-          Se connecter
-        </Button>
-      </ScreenContainer>
-    );
-  }
+  // Demo mode: skip authentication check
 
   if (isLoading) {
     return (

@@ -13,17 +13,17 @@ export default function ProfileScreen() {
 
   const { data: profile, isLoading } = trpc.profile.get.useQuery(
     undefined,
-    { enabled: isAuthenticated }
+    { enabled: true } // Demo mode: always enabled
   );
 
   const { data: photos } = trpc.photos.list.useQuery(
     undefined,
-    { enabled: isAuthenticated }
+    { enabled: true } // Demo mode: always enabled
   );
 
   const { data: interests } = trpc.interests.userInterests.useQuery(
     undefined,
-    { enabled: isAuthenticated }
+    { enabled: true } // Demo mode: always enabled
   );
 
   const handleLogout = async () => {
@@ -32,14 +32,19 @@ export default function ProfileScreen() {
     router.replace("/login" as any);
   };
 
+  // Demo mode: show demo message if not authenticated
   if (!isAuthenticated) {
     return (
       <ScreenContainer className="items-center justify-center p-6">
-        <Text className="text-2xl font-bold text-foreground mb-4">
-          Connectez-vous
+        <Text className="text-6xl mb-4">👤</Text>
+        <Text className="text-2xl font-bold text-foreground mb-2">
+          Mode Démonstration
         </Text>
-        <Button onPress={() => router.push("/login" as any)}>
-          Se connecter
+        <Text className="text-base text-muted text-center mb-6">
+          Connectez-vous pour créer votre propre profil et accéder à toutes les fonctionnalités
+        </Text>
+        <Button variant="primary" onPress={() => router.push("/" as any)}>
+          Retour à l'accueil
         </Button>
       </ScreenContainer>
     );
