@@ -84,3 +84,10 @@
 
 - [x] Bug: Erreur "Unmatched Route" persiste - Corriger complètement la navigation
 - [x] Test: Tester toute la navigation de l'application (10 tests passés)
+
+## Finalisation de l'application
+
+- [x] Créer tous les écrans d'authentification et onboarding manquants
+- [x] Implémenter la logique de connexion OAuth
+- [x] Créer l'écran de chat et messagerie
+- [x] Finaliser tous les tickets restants du planning
