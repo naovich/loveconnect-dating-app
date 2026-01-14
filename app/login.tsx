@@ -1,54 +1,75 @@
-import { View, Text, ScrollView } from "react-native";
+import { useState } from "react";
+import { View, Text, ScrollView, Alert, Platform } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/use-auth";
+import { Input } from "@/components/ui/input";
 import { router } from "expo-router";
-import { useEffect } from "react";
+import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/hooks/use-auth";
 import * as Haptics from "expo-haptics";
-import { Platform } from "react-native";
-import * as WebBrowser from "expo-web-browser";
 
 export default function LoginScreen() {
-  const { isAuthenticated, loading } = useAuth();
+  const { refresh } = useAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      router.replace("/(tabs)");
+  const loginMutation = trpc.auth.login.useMutation({
+    onSuccess: async () => {
+      if (Platform.OS !== "web") {
+        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      }
+      // Refresh auth state
+      await refresh();
+      // Navigate to onboarding or main app
+      router.replace("/onboarding" as any);
+    },
+    onError: (error) => {
+      if (Platform.OS !== "web") {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      }
+      Alert.alert("Erreur de connexion", error.message);
+    },
+  });
+
+  const validate = () => {
+    const newErrors: Record<string, string> = {};
+
+    if (!email.trim()) {
+      newErrors.email = "L'email est requis";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      newErrors.email = "Email invalide";
     }
-  }, [isAuthenticated]);
+
+    if (!password) {
+      newErrors.password = "Le mot de passe est requis";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleLogin = async () => {
+    if (!validate()) return;
+
     if (Platform.OS !== "web") {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
-    
-    try {
-      // On web, redirect to OAuth endpoint
-      if (Platform.OS === "web") {
-        window.location.href = "/api/auth/login";
-      } else {
-        // On native, open OAuth in browser
-        const result = await WebBrowser.openAuthSessionAsync(
-          `${process.env.EXPO_PUBLIC_API_URL}/api/auth/login`,
-          `${process.env.EXPO_PUBLIC_SCHEME}://oauth/callback`
-        );
-        
-        if (result.type === "success") {
-          router.replace("/(tabs)");
-        }
-      }
-    } catch (error) {
-      console.error("Login error:", error);
-    }
+
+    loginMutation.mutate({
+      email: email.toLowerCase().trim(),
+      password,
+    });
   };
 
   return (
     <ScreenContainer className="bg-background">
-      <ScrollView 
+      <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
-        <View className="flex-1 justify-center items-center px-6 py-12">
+        <View className="flex-1 justify-center px-6 py-12">
           {/* Logo */}
           <View className="mb-12">
             <Text className="text-6xl mb-4 text-center">❤️</Text>
@@ -56,59 +77,65 @@ export default function LoginScreen() {
               LoveConnect
             </Text>
             <Text className="text-base text-muted text-center mt-2">
-              Trouvez votre âme sœur
+              Connectez-vous à votre compte
             </Text>
           </View>
 
-          {/* Description */}
-          <View className="mb-8 w-full max-w-sm">
-            <Text className="text-lg text-foreground text-center mb-4">
-              Bienvenue !
-            </Text>
-            <Text className="text-sm text-muted text-center leading-relaxed">
-              Connectez-vous pour découvrir des profils qui vous correspondent, 
-              matcher avec des personnes incroyables et commencer à discuter.
-            </Text>
-          </View>
+          {/* Form */}
+          <View className="w-full max-w-sm self-center gap-4">
+            <Input
+              label="Email"
+              placeholder="votre@email.com"
+              value={email}
+              onChangeText={(text) => {
+                setEmail(text);
+                if (errors.email) setErrors({ ...errors, email: "" });
+              }}
+              error={errors.email}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoComplete="email"
+              returnKeyType="next"
+            />
 
-          {/* Features */}
-          <View className="w-full max-w-sm mb-12 gap-4">
-            <View className="flex-row items-center gap-3">
-              <Text className="text-2xl">🔥</Text>
-              <Text className="text-sm text-foreground flex-1">
-                Découvrez des profils compatibles
-              </Text>
-            </View>
-            <View className="flex-row items-center gap-3">
-              <Text className="text-2xl">💬</Text>
-              <Text className="text-sm text-foreground flex-1">
-                Chattez avec vos matches
-              </Text>
-            </View>
-            <View className="flex-row items-center gap-3">
-              <Text className="text-2xl">⭐</Text>
-              <Text className="text-sm text-foreground flex-1">
-                Trouvez l'amour en toute sécurité
-              </Text>
-            </View>
-          </View>
+            <Input
+              label="Mot de passe"
+              placeholder="Votre mot de passe"
+              value={password}
+              onChangeText={(text) => {
+                setPassword(text);
+                if (errors.password) setErrors({ ...errors, password: "" });
+              }}
+              error={errors.password}
+              type="password"
+              autoCapitalize="none"
+              autoComplete="password"
+              returnKeyType="done"
+              onSubmitEditing={handleLogin}
+            />
 
-          {/* Login Button */}
-          <View className="w-full max-w-sm gap-4">
             <Button
               variant="primary"
               size="lg"
               onPress={handleLogin}
-              loading={loading}
-              disabled={loading}
+              loading={loginMutation.isPending}
+              disabled={loginMutation.isPending}
+              className="mt-4"
             >
-              {loading ? "Connexion..." : "Se connecter"}
+              {loginMutation.isPending ? "Connexion..." : "Se connecter"}
             </Button>
 
-            <Text className="text-xs text-muted text-center leading-relaxed">
-              En vous connectant, vous acceptez nos conditions d'utilisation 
-              et notre politique de confidentialité.
-            </Text>
+            <View className="flex-row items-center justify-center gap-2 mt-4">
+              <Text className="text-sm text-muted">Pas encore de compte ?</Text>
+              <Button
+                variant="ghost"
+                size="sm"
+                onPress={() => router.push("/register")}
+                disabled={loginMutation.isPending}
+              >
+                S'inscrire
+              </Button>
+            </View>
           </View>
         </View>
       </ScrollView>

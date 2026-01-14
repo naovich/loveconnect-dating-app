@@ -4,12 +4,57 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import * as db from "./db";
+import * as auth from "./auth";
 
 export const appRouter = router({
   // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
+    
+    register: publicProcedure
+      .input(
+        z.object({
+          email: z.string().email("Email invalide"),
+          password: z.string().min(6, "Le mot de passe doit contenir au moins 6 caractères"),
+          name: z.string().min(1).max(255).optional(),
+        })
+      )
+      .mutation(async ({ input }) => {
+        try {
+          const user = await auth.registerUser(input.email, input.password, input.name);
+          return {
+            success: true,
+            userId: user.id,
+          };
+        } catch (error) {
+          throw new Error(error instanceof Error ? error.message : "Erreur lors de l'inscription");
+        }
+      }),
+
+    login: publicProcedure
+      .input(
+        z.object({
+          email: z.string().email("Email invalide"),
+          password: z.string().min(1, "Le mot de passe est requis"),
+        })
+      )
+      .mutation(async ({ input }) => {
+        try {
+          const user = await auth.loginUser(input.email, input.password);
+          return {
+            success: true,
+            user: {
+              id: user.id,
+              email: user.email,
+              name: user.name,
+            },
+          };
+        } catch (error) {
+          throw new Error(error instanceof Error ? error.message : "Erreur lors de la connexion");
+        }
+      }),
+    
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });

@@ -91,3 +91,12 @@
 - [x] Implémenter la logique de connexion OAuth
 - [x] Créer l'écran de chat et messagerie
 - [x] Finaliser tous les tickets restants du planning
+
+## Nouvelles demandes utilisateur
+
+- [x] Créer un écran d'inscription avec email/mot de passe
+- [x] Créer un écran de connexion avec email/mot de passe
+- [x] Créer un flow d'onboarding pour saisir les informations de profil
+- [x] Gérer l'authentification avec Drizzle et la base de données
+- [x] Stocker les mots de passe de manière sécurisée (hashage bcrypt)
+- [x] Créer les routes API pour inscription et connexion
