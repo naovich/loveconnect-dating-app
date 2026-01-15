@@ -272,8 +272,9 @@ export async function getDiscoveryProfiles(
     ne(profiles.userId, userId),
   ];
   
-  // Add swiped users exclusion
-  if (swipedIds.length > 0) {
+  // Add swiped users exclusion (skip in demo mode)
+  const demoMode = process.env.DEMO_MODE_REPEAT_PROFILES === 'true';
+  if (!demoMode && swipedIds.length > 0) {
     conditions.push(sql`${profiles.userId} NOT IN (${sql.join(swipedIds, sql`, `)})`);
   }
   

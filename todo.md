@@ -139,3 +139,8 @@
 - [x] Uploader les photos vers S3
 - [x] Ajouter les photos dans la table photos
 - [ ] Tester que tous les profils s'affichent correctement
+
+## Amélioration mode démo
+
+- [x] Ajouter une variable d'environnement pour désactiver le filtre des profils déjà vus
+- [x] Permettre de revoir les profils en boucle par défaut (mode démo)
